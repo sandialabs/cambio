@@ -51,6 +51,10 @@
 				<string>*cnf</string>
 				<string>*CNF</string>
 				<string>*Cnf</string>
+				<string>*asc</string>
+				<string>*ASC</string>
+				<string>*mpa</string>
+				<string>*MPA</string>
 			</array>
 			<key>CFBundleTypeOSTypes</key>
 			<array>

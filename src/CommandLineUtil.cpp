@@ -600,7 +600,7 @@ int run_command_util( const int argc, char *argv[] )
               " N42 (defaults to 2012 variant), 2012N42, 2006N42,"
               " CHN (binary integer variant), SPC (defaults to int variant),"
               " INTSPC, FLTSPC, SPE (IAEA format), asciispc (ASCII version of"
-              " SPC), TKA, gr130 (256 channel binary format), CNF, or CALp (energy calibration only),"
+              " SPC), TKA, ASC (GADRAS ASCII format), gr130 (256 channel binary format), CNF, or CALp (energy calibration only),"
 #if( SpecUtils_ENABLE_D3_CHART )
               ", html (webpage plot), json (chart data in json format, equiv to '--format=html --html-output=json')"
 #endif
@@ -1001,6 +1001,7 @@ int run_command_util( const int argc, char *argv[] )
   str_to_save_type["spe"]       = SpecUtils::SaveSpectrumAsType::SpeIaea;
   str_to_save_type["cnf"]       = SpecUtils::SaveSpectrumAsType::Cnf;
   str_to_save_type["tka"]       = SpecUtils::SaveSpectrumAsType::Tka;
+  str_to_save_type["asc"]       = SpecUtils::SaveSpectrumAsType::Asc;
 
 #if( SpecUtils_ENABLE_D3_CHART )
   str_to_save_type["html"]       = SpecUtils::SaveSpectrumAsType::HtmlD3;
@@ -1018,7 +1019,8 @@ int run_command_util( const int argc, char *argv[] )
   //spec_exts: extensions of files that we can read.
   const string spec_exts[] = { "txt", "csv", "pcf", "xml", "n42", "chn",
     "spc", "dat", "cnf", "spe", "js", "json", "html", "css", "phd", "dat",
-    "lzs", "lis", "mca", "gam", "mps", "spm", "icd", "tka", "rco", "uri"
+    "lzs", "lis", "mca", "gam", "mps", "spm", "icd", "tka", "rco", "uri",
+    "asc", "mpa", "gxml", "jac", "spex", "spef", "sps", "iec", "icd1"
   };
   const size_t len_spec_exts = sizeof(spec_exts)/sizeof(spec_exts[0]);
   
@@ -1903,6 +1905,10 @@ int run_command_util( const int argc, char *argv[] )
           
         case SpecUtils::SaveSpectrumAsType::ExploraniumGr135v2:
           wrote = info.write_binary_exploranium_gr135v2( output );
+          break;
+          
+        case SpecUtils::SaveSpectrumAsType::Asc:
+          wrote = info.write_asc( output );
           break;
           
 #if( SpecUtils_ENABLE_D3_CHART )

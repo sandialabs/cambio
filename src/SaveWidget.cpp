@@ -84,6 +84,7 @@ const char *description( const SaveSpectrumAsType type )
     case SaveSpectrumAsType::SpeIaea:               return "SPE IAEA";
     case SaveSpectrumAsType::Cnf:                   return "Canberra CNF";
     case SaveSpectrumAsType::Tka:                   return "TKA";
+    case SaveSpectrumAsType::Asc:                   return "GADRAS ASC";
 #if( SpecUtils_ENABLE_D3_CHART )
     case SaveSpectrumAsType::HtmlD3:                return "HTML";
 #endif
@@ -335,6 +336,7 @@ bool writeSumOfSpectraToOutputFile( const SaveSpectrumAsType format,
     case SaveSpectrumAsType::N42_2012:
     case SaveSpectrumAsType::ExploraniumGr130v0:
     case SaveSpectrumAsType::ExploraniumGr135v2:
+    case SaveSpectrumAsType::Asc:
 #if( SpecUtils_ENABLE_D3_CHART )
     case SaveSpectrumAsType::HtmlD3:
 #endif
@@ -365,6 +367,7 @@ bool writeSumOfSpectraToOutputFile( const SaveSpectrumAsType format,
           case SaveSpectrumAsType::N42_2012:           ok = info.write_2012_N42( output ); break;
           case SaveSpectrumAsType::ExploraniumGr130v0: ok = info.write_binary_exploranium_gr130v0( output ); break;
           case SaveSpectrumAsType::ExploraniumGr135v2: ok = info.write_binary_exploranium_gr135v2( output ); break;
+          case SaveSpectrumAsType::Asc:                ok = info.write_asc( output );      break;
           
 #if( SpecUtils_ENABLE_D3_CHART )
           case SaveSpectrumAsType::HtmlD3:
@@ -553,6 +556,7 @@ bool writeIndividualSpectraToOutputFile( const SaveSpectrumAsType format,
     case SaveSpectrumAsType::N42_2012:           ok = info.write_2012_N42( output );   break;
     case SaveSpectrumAsType::ExploraniumGr130v0: ok = info.write_binary_exploranium_gr130v0( output );   break;
     case SaveSpectrumAsType::ExploraniumGr135v2: ok = info.write_binary_exploranium_gr135v2( output );   break;
+    case SaveSpectrumAsType::Asc:                ok = info.write_asc( output );        break;
 #if( SpecUtils_ENABLE_D3_CHART )
     case SaveSpectrumAsType::HtmlD3:
     {
@@ -1529,6 +1533,22 @@ void SaveWidget::formatChanged()
       desc = "Canberra Toolkit file.\n"
              "Saving to this format preserves live time, real time, and gamma channel counts;"
              " neutron counts, energy calibration, meta-data, and other information is lost.";
+      break;
+      
+    case SaveSpectrumAsType::Asc:
+      if( currname.size() )
+        currname += ".asc";
+      m_saveToMultiSpecFile->show();
+      m_saveToSingleSpecFile->hide();
+      desc = "The ASC format is the ASCII text equivalent of the GADRAS PCF format, and"
+             " can hold multiple spectra.\n"
+             "Saving to this format preserves the spectrum title (up to 128 characters),"
+             " description, source, foreground/background, start time, live time, real time,"
+             " energy calibration, occupancy, neutron counts, and gamma channel counts, as well"
+             " as some file level information like UUID, inspection, lane, and instrument"
+             " type/manufacturer/model/ID.\n"
+             "GPS coordinates, deviation pairs, analysis results, most remarks, and sample"
+             " numbers are lost, and lower channel energy calibrations are approximated.";
       break;
       
 #if( SpecUtils_ENABLE_D3_CHART )

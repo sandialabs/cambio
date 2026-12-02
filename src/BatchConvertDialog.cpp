@@ -76,6 +76,7 @@ namespace
       case SaveSpectrumAsType::SpeIaea:            return "IAEA SPE";
       case SaveSpectrumAsType::Cnf:                return "Canberra CNF";
       case SaveSpectrumAsType::Tka:                return "Canberra TKA";
+      case SaveSpectrumAsType::Asc:                return "GADRAS ASC";
 #if( SpecUtils_ENABLE_D3_CHART )
       case SaveSpectrumAsType::HtmlD3:             return "HTML";
 #endif
@@ -635,6 +636,20 @@ void BatchConvertDialog::convert()
 
         break;
       }//case SpecUtils::SaveSpectrumAsType::ExploraniumGr135v2:
+
+      case SpecUtils::SaveSpectrumAsType::Asc:
+      {
+        auto output = open_output_file( outname );
+        if( output )
+          ok = meas.write_asc( *output );
+
+        if( !ok )
+          failed.push_back( "Possibly failed writing '" + out + "'" );
+        else
+          converted.push_back( out );
+
+        break;
+      }//case SpecUtils::SaveSpectrumAsType::Asc:
 
       case SpecUtils::SaveSpectrumAsType::Chn:
       case SpecUtils::SaveSpectrumAsType::SpcBinaryInt:
